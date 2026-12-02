@@ -670,19 +670,6 @@ request open, "reported" ones an issue; the rest are still to do.
     upkeep, and shields drain rather than recharge when the capacitor can't
     pay it. Lowering shields should free energy.
   - With `maintenance_factor` 0, `EnergyContainer::Deplete` divides 0 by 0.
-- **Shield facets destroyed for good** (#1843, submitted):
-  - A hull hit can call `Shield::Damage`, which damages every facet by a
-    random 0–100%, and `Resource::DamageByPercent` destroys any facet hit for
-    more than 95%.
-  - The `Repair*` functions skip destroyed resources, yet `Shield::Repair`
-    still sets the shield to fully operational. The facet stays at zero,
-    docking and launching included, while the shield reports itself repaired.
-  - #1843 only makes the shield report its real condition; whether destroyed
-    parts should be repairable is Vega Strike's design to decide.
-  - Gemini Gold's repair bay re-fits the shield, which restores it, so it
-    needs to see the damage: it reads each facet's charge after docking
-    instead of `Unit.PercentOperational`. Keep that workaround until #1843 is
-    in.
 - **Shield damage spread unevenly** (to discuss):
   - System damage (`Shield::Damage`) damages each facet and the regeneration
     by its own random amount, ignoring the severity `Unit::DamageRandSys`
@@ -1009,6 +996,10 @@ These may come from independent work recreating the original engine.
   nothing to refill. Shield recharge (a level 3 side in about 30 seconds) and
   a Talon's passes against level 3 shields can't be judged until shield hits
   stop lowering the facets' maximum (see Upstream engine work).
+- **Base hangar (#1820):** the ship shown while landed no longer has its
+  shield bubble drawn over it.
+- **Mission computer (#1815):** each objective now starts with its first
+  letter ("Destroy the enemy", not "estroy the enemy").
 
 Not planned, as they need a saved game well into the story:
 

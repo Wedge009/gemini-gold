@@ -1547,10 +1547,10 @@ def get_upgrade_sell_list():
 			damage = player.PercentOperational(name, category, False)
 		except:
 			damage = 1.0
-		# The engine reports a shield with destroyed facets as fully operational (until #1843),
-		# but docking charges each facet to its damaged maximum, so a facet short of full is
-		# damaged. Repairing re-fits the shield, which restores every facet. Never 0, or the
-		# shield would be removed below.
+		# Each hit lowers a shield facet's maximum without changing the shield's reported
+		# condition (until engine #1835), but docking charges each facet to its damaged maximum,
+		# so a facet short of full is damaged. Repairing re-fits the shield, which restores every
+		# facet. Never 0, or the shield would be removed below.
 		if name.startswith('shield_'):
 			try:
 				facets = (player.FShieldData(), player.BShieldData(), player.LShieldData(), player.RShieldData())
