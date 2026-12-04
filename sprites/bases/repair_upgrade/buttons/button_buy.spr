@@ -1,4 +1,5 @@
 none.ani none.ani
 0.16103515625 0.08904296875
-0 0 addressMode=border,mins=0.02734375,mint=0.0625,maxs=0.359375,maxt=0.4296875
+0 0
+1 1 addressMode=border,mins=0.02734375,mint=0.0625,maxs=0.359375,maxt=0.4296875
 bases/repair_upgrade/buttons.png true
