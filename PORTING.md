@@ -569,8 +569,6 @@ Engine changes some fixes here wait on, offered to
 so the sub-module can stay unpatched. Items marked "submitted" have a pull
 request open, "reported" ones an issue; the rest are still to do.
 
-- **Python `Unit.downgrade()`** (#1817, submitted): lets the ship dealer undo a
-  sold upgrade; `bases/weapons_lib.py` already uses it when present.
 - **`system_damage_on_armor`** (#1816, submitted): `DamageRandomSystem` and
   `DamageCargo` test the hull layer for both hull and armour hits, so the
   setting has no effect.
@@ -770,16 +768,6 @@ grouped by what's holding it up.
 
 See Upstream engine work above.
 
-- **Selling slot upgrades** (shields, armour, engines, radar, ECM, repair
-  droid, jump drive and so on).
-  - The ship dealer (`bases/weapons_lib.py`) used to remove the item from the
-    hold, then call `RecomputeUnitUpgrades()`, which the engine no longer has,
-    so the sale failed part-way.
-  - It now uses `Unit.downgrade()` (#1817) when the engine has it, and
-    otherwise refuses the sale. Guns and missiles sell as before.
-  - As each slot holds one item, this also means shields, armour and radar
-    can't be upgraded: the old one can't be sold to make room.
-  - Reactor, ECM, repair droid and jump drive upgrades buy fine.
 - **Armour hits damaging systems.** `config.json` sets `system_damage_on_armor`
   so that, as in the original, hits on the armour can damage ship systems; the
   engine ignores it until #1816.
@@ -810,7 +798,7 @@ See Upstream engine work above.
     the hull's cost of 32767 down to 40.
   - Selling divides by the same multiplier, but the engine doesn't save it, so
     after a reload selling divides by 1 and the cost stays at 40.
-  - Selling in the same session works (selling any fitted item needs #1817).
+  - Selling in the same session works.
   - Until #1839, a saved game also resets every afterburner's cost to 1, so
     after a reload the starting ship's afterburner works at almost no cost,
     bought or not (confirmed in play).
@@ -981,6 +969,15 @@ These may come from independent work recreating the original engine.
 
 ### Still to play-test
 
+- **Selling fitted upgrades (#1817):** the ship dealer
+  (`bases/weapons_lib.py`) now undoes an upgrade's effect with
+  `Unit.downgrade()` when it's sold, where before it refused the sale.
+  - Sell each kind: shields, armour, engine, radar, ECM, repair droid, jump
+    drive.
+  - Replace shields, armour and radar with a better one (sell the old one,
+    then buy the new one), and check the new values take effect.
+  - Sell a bought afterburner in the same session, and check it stops
+    working.
 - **Energy:** four Tachyons empty a level 3 engine in five salvos, as in the
   original, but an empty capacitor takes about 25 seconds to refill (confirmed
   at `simulation_atom` 0.06) where the original takes about 7.

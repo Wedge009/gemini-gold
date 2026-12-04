@@ -44,8 +44,6 @@ parts of the original game can't yet be reproduced on the current engine.
     Gold.
 - **Limited by the engine** ("PR submitted" marks a fix offered upstream):
   - Equipment:
-    - Shields, armour and radar can't be upgraded, because the engine can't
-      yet remove a fitted item to sell it (PR submitted).
     - Launchers can't be sold.
     - A bought afterburner can't be sold after loading a saved game, and
       loading a saved game gives the starting ship a nearly free afterburner
