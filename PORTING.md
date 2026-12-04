@@ -969,15 +969,6 @@ These may come from independent work recreating the original engine.
 
 ### Still to play-test
 
-- **Selling fitted upgrades (#1817):** the ship dealer
-  (`bases/weapons_lib.py`) now undoes an upgrade's effect with
-  `Unit.downgrade()` when it's sold, where before it refused the sale.
-  - Sell each kind: shields, armour, engine, radar, ECM, repair droid, jump
-    drive.
-  - Replace shields, armour and radar with a better one (sell the old one,
-    then buy the new one), and check the new values take effect.
-  - Sell a bought afterburner in the same session, and check it stops
-    working.
 - **Energy:** four Tachyons empty a level 3 engine in five salvos, as in the
   original, but an empty capacitor takes about 25 seconds to refill (confirmed
   at `simulation_atom` 0.06) where the original takes about 7.
