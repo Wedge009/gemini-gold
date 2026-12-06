@@ -356,7 +356,7 @@
         "reverse_speed_limit": 0.0,
         "runtime_compactness": 3.5,
         "shield_energy_capacitance": 1.0,
-        "shield_maintenance_charge": 0.0,
+        "shield_maintenance_charge": 1e-06,
         "smallest_subunit_to_collide": 1e-06,
         "speeding_discharge": 0.95,
         "sphere_collision": true,
@@ -485,9 +485,6 @@
         },
         "afterburner": {
             "energy_source": "energy"
-        },
-        "shield": {
-            "maintenance_factor": 1e-06
         }
     },
     "economics": {

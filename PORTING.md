@@ -624,10 +624,6 @@ request open, "reported" ones an issue; the rest are still to do.
   - Vega Strike's own bindings bind a throttle axis, so its players without a
     joystick should see this too.
   - Gemini Gold binds no throttle axis, as its old config didn't.
-- **`auto_landing_exclude_list` parsing** (#1836, submitted):
-  `GameCockpit::DoAutoLanding` passes each name's end position to `substr` as
-  its length, so only the first and last names in the list match.
-  - Gemini Gold's list now has only two names, so it isn't affected.
 - **Afterburner energy cost not saved** (#1839, submitted):
   - `Afterburner::SaveToCSV` writes thrust and speed but not
     `Afterburner_Usage_Cost`, so after loading a saved game every afterburner
@@ -664,10 +660,17 @@ request open, "reported" ones an issue; the rest are still to do.
   - Every player hull has `ITTS` FALSE, so the player never has lead
     indicators.
 - **Shield upkeep** (to report):
-  - Shields below their maximum, including ones the player has lowered, pay
-    upkeep, and shields drain rather than recharge when the capacitor can't
-    pay it. Lowering shields should free energy.
-  - With `maintenance_factor` 0, `EnergyContainer::Deplete` divides 0 by 0.
+  - Since #1803, shields pay upkeep all the time
+    (`physics.shield_maintenance_charge`, worked out from the generator's
+    rating, not the shields' level), plus the energy for whatever they
+    rebuild below their maximum.
+  - Lowered shields pay the same upkeep, and keep paying to recharge the
+    charge the throttle then drains again. Lowering shields should free
+    energy.
+  - With no upkeep (`shield_maintenance_charge` 0), full shields ask for no
+    energy at all, and `EnergyContainer::Deplete` divides 0 by 0. The NaN it
+    returns goes into every facet, so full shields would break. Gemini Gold
+    sets one millionth instead of its old engine's 0.
 - **Shield damage spread unevenly** (to discuss):
   - System damage (`Shield::Damage`) damages each facet and the regeneration
     by its own random amount, ignoring the severity `Unit::DamageRandSys`
@@ -813,16 +816,13 @@ See Upstream engine work above.
   afterburner.
   - The engine has the control (`s` for two-thirds, `S` for a third, pressed
     again for full) but no saving.
-  - By default, shields below their maximum cost upkeep (0.05 of their total
-    strength a second) while full ones cost nothing.
-  - When the capacitor can't pay it, the shields drain instead of recharging,
-    so in a fight with the guns emptying the capacitor, damaged shields never
-    recovered.
-  - Gemini Gold makes the upkeep negligible
-    (`components.shield.maintenance_factor` one millionth, in
-    `tools/overrides.json`), so shields recharge whenever any energy is left
-    and lowering them costs next to nothing. (Zero would divide zero by zero
-    in the engine's check.)
+  - Since #1803, shields pay a steady upkeep
+    (`physics.shield_maintenance_charge`) whether full, damaged or lowered,
+    plus the energy for any charge they rebuild
+    (`components.fuel.vsd_mj_yield` / 100 per point, 0.054 by default).
+  - Gemini Gold's old engine had no upkeep (0). It's now one millionth (in
+    `tools/overrides.json`), as zero would divide zero by zero in the engine
+    (see Upstream engine work), so only recharging costs energy.
 - **Jumps are unlimited.** The original allows six jumps per flight.
   - Gemini Gold did the same on its old engine: each ship's warp capacitor
     holds 6 (`Warp_Capacitor`), a jump costs 1 (`Outsystem_Jump_Cost`), the
@@ -986,6 +986,15 @@ These may come from independent work recreating the original engine.
   stop lowering the facets' maximum (see Upstream engine work).
 - **Base hangar (#1820):** the ship shown while landed no longer has its
   shield bubble drawn over it.
+- **Shields and energy after #1803:** full shields keep their full gauge
+  and still stop hits (they would break if the engine's 0 ÷ 0 got through);
+  damaged shields recharge while energy lasts; the capacitor refills no
+  slower than the 25 seconds noted above.
+- **Base screens (#1788):** the text on base screens (room names, hover
+  labels, the line at the top) draws as before, readable over its dark
+  background.
+- **Exit Game (#1873):** the config screen's "Exit Game" button quits
+  cleanly, without a crash or hang.
 - **Mission computer (#1815):** each objective now starts with its first
   letter ("Destroy the enemy", not "estroy the enemy").
 
