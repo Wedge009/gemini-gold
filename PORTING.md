@@ -671,6 +671,21 @@ request open, "reported" ones an issue; the rest are still to do.
     energy at all, and `EnergyContainer::Deplete` divides 0 by 0. The NaN it
     returns goes into every facet, so full shields would break. Gemini Gold
     sets one millionth instead of its old engine's 0.
+- **Shield power keys can't restore full shields** (#1923, submitted):
+  - Pressing `s` or `S` again should restore full shields, but
+    `FireKeyboard::Execute` only passed the power level on
+    `if (f_result != 1)`, so the shield's `max_power` stayed at the lowered
+    level for the rest of the flight.
+  - The test dates from 2021 (`60a4a97d9`), when the old `PowerDownShield`
+    was applied every frame and full power needed nothing. Since
+    `Shield::AdjustPower` stores the level, the fix passes it every time.
+- **Lowered shields see-saw** (to do):
+  - Whenever the average of the sides is above the chosen level,
+    `Shield::Decrease` takes a whole second's regeneration off every side in
+    one physics step, then they recharge at the normal rate until they pass
+    the level again (seen in play).
+  - The check uses the average, so a damaged side lets the others charge
+    above the level, and a weak side is drained along with the strong ones.
 - **Shield damage spread unevenly** (to discuss):
   - System damage (`Shield::Damage`) damages each facet and the regeneration
     by its own random amount, ignoring the severity `Unit::DamageRandSys`
@@ -815,7 +830,8 @@ See Upstream engine work above.
   lower or switch off shields to leave more energy for the guns and
   afterburner.
   - The engine has the control (`s` for two-thirds, `S` for a third, pressed
-    again for full) but no saving.
+    again for full) but no saving, and until #1923 full power never comes
+    back (see Upstream engine work).
   - Since #1803, shields pay a steady upkeep
     (`physics.shield_maintenance_charge`) whether full, damaged or lowered,
     plus the energy for any charge they rebuild
@@ -979,22 +995,13 @@ These may come from independent work recreating the original engine.
     recharge cost under 0.1 a second, the afterburner only draws while
     burning, and the ECM only while on. So the cause is somewhere in the
     engine.
-- **Shields:** they show no recharge at all in play, which the facet bug
-  explains: each hit lowers the facet's maximum to what's left, so there's
-  nothing to refill. Shield recharge (a level 3 side in about 30 seconds) and
-  a Talon's passes against level 3 shields can't be judged until shield hits
-  stop lowering the facets' maximum (see Upstream engine work).
+- **Shields after hits:** undamaged shields recharge (seen raising them from
+  a third to two-thirds), but each hit still lowers the facet's maximum to
+  what's left, so a hit side has nothing to refill. The recharge time (a
+  level 3 side in about 30 seconds) and a Talon's passes against level 3
+  shields wait on #1835 (see Upstream engine work).
 - **Base hangar (#1820):** the ship shown while landed no longer has its
   shield bubble drawn over it.
-- **Shields and energy after #1803:** full shields keep their full gauge
-  and still stop hits (they would break if the engine's 0 ÷ 0 got through);
-  damaged shields recharge while energy lasts; the capacitor refills no
-  slower than the 25 seconds noted above.
-- **Base screens (#1788):** the text on base screens (room names, hover
-  labels, the line at the top) draws as before, readable over its dark
-  background.
-- **Exit Game (#1873):** the config screen's "Exit Game" button quits
-  cleanly, without a crash or hang.
 - **Mission computer (#1815):** each objective now starts with its first
   letter ("Destroy the enemy", not "estroy the enemy").
 
