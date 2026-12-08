@@ -345,13 +345,10 @@ def get_base_text(current_base = None, str_system_file = None):
 
 def get_ship_text(unit = None):
     if unit is None:
-        player = VS.getPlayer()
+        unit = VS.getPlayer()
 
-    name = player.getName()
-    if name.index('.') is None:
-        return name.capitalize()
-    else:
-        return name[:name.index('.')].capitalize()
+    # The hull, eg "tarsus": getName() is player_ship_<n> for a ship loaded from a save.
+    return unit.getFullname().split('.')[0].capitalize()
 
 def get_missions_text():
     missionlist = mission_lib.GetMissionList()

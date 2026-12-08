@@ -16,7 +16,9 @@ def RefreshPlayerShips():
 		RefreshPlayerShip(i)
 
 def RefreshPlayerShip(which):
-	ship = VS.getPlayer().getName()
+	# Match on the hull (eg "tarsus"), not getName(): a ship the engine re-creates from a
+	# saved game is named player_ship_<n>, which matches no sprite and falls through to 3D.
+	ship = VS.getPlayer().getFullname()
 	set = active_list[which][0]
 	room = active_list[which][1]
 	index = active_list[which][2]
