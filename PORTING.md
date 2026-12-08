@@ -624,15 +624,6 @@ request open, "reported" ones an issue; the rest are still to do.
   - Vega Strike's own bindings bind a throttle axis, so its players without a
     joystick should see this too.
   - Gemini Gold binds no throttle axis, as its old config didn't.
-- **Afterburner energy cost not saved** (#1839, submitted):
-  - `Afterburner::SaveToCSV` writes thrust and speed but not
-    `Afterburner_Usage_Cost`, so after loading a saved game every afterburner
-    costs the engine's default of 1.
-  - Gemini Gold marks the player's unbought afterburner with a cost of 32767,
-    so a save and reload gives the starting ship a free, almost costless
-    afterburner.
-  - Saved games made before the fix keep the cost of 1, as each later save
-    writes it out again.
 - **Afterburner upgrade not saved** (to do):
   - `AfterburnerUpgrade::Load` and `SaveToCSV` are deliberately empty (the
     afterburner's already-multiplied values are saved instead).
@@ -817,12 +808,9 @@ See Upstream engine work above.
   - Selling divides by the same multiplier, but the engine doesn't save it, so
     after a reload selling divides by 1 and the cost stays at 40.
   - Selling in the same session works.
-  - Until #1839, a saved game also resets every afterburner's cost to 1, so
-    after a reload the starting ship's afterburner works at almost no cost,
-    bought or not (confirmed in play).
-  - So far a bought afterburner has only worked after a reload. Whether it
-    works without one (cost 40, drawing energy, not fuel, while burning) can
-    only be checked once #1839 is in.
+  - Saved games made before #1839 reset every afterburner's cost to 1, and
+    keep it, as each later save writes it out again. Start a new game to see
+    the afterburner's real cost.
 - **`add_` and `mult_` upgrades** (cargo expansion, shield regenerator, speed
   and thrust enhancers) may not be possible in data alone; the engine's
   cargo-hold upgrade code is commented out.
@@ -1002,6 +990,10 @@ These may come from independent work recreating the original engine.
   shields wait on #1835 (see Upstream engine work).
 - **Base hangar (#1820):** the ship shown while landed no longer has its
   shield bubble drawn over it.
+- **Afterburner (#1839):** in a new game the starting ship's afterburner
+  doesn't work, before or after a save and reload. A bought one works (cost
+  40, drawing energy, not fuel, while burning) and keeps that cost after a
+  reload.
 - **Mission computer (#1815):** each objective now starts with its first
   letter ("Destroy the enemy", not "estroy the enemy").
 
