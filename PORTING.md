@@ -988,14 +988,6 @@ These may come from independent work recreating the original engine.
   what's left, so a hit side has nothing to refill. The recharge time (a
   level 3 side in about 30 seconds) and a Talon's passes against level 3
   shields wait on #1835 (see Upstream engine work).
-- **Base hangar (#1820):** the ship shown while landed no longer has its
-  shield bubble drawn over it.
-- **Afterburner (#1839):** in a new game the starting ship's afterburner
-  doesn't work, before or after a save and reload. A bought one works (cost
-  40, drawing energy, not fuel, while burning) and keeps that cost after a
-  reload.
-- **Mission computer (#1815):** each objective now starts with its first
-  letter ("Destroy the enemy", not "estroy the enemy").
 
 Not planned, as they need a saved game well into the story:
 
