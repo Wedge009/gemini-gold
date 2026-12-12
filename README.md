@@ -53,8 +53,6 @@ parts of the original game can't yet be reproduced on the current engine.
     - Hits on armour don't damage ship systems (PR submitted).
     - The repair bay can't see armour damage, so armour can't be repaired (PR
       submitted).
-    - Every hit on a shield lowers that facet's maximum, so shields don't
-      recover in fights (PR submitted).
   - Energy:
     - A Centurion's empty capacitor takes about 25 seconds to refill, where
       the original takes about 7.

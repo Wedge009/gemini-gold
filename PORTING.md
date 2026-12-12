@@ -690,19 +690,6 @@ request open, "reported" ones an issue; the rest are still to do.
   - Gemini Gold's old engine scaled down one facet's maximum by the damage
     factor, clamped to 0.001–0.999 (Vega Strike's own `physics.min_damage` and
     `max_damage`), so nothing was ever destroyed.
-- **Every hit lowers a facet's maximum** (#1835, submitted):
-  - `DamageableLayer::DealDamageComponent` applied each hit with
-    `facet.DamageByValue()`, which lowers the facet's maximum as well as its
-    value, though its comment says "Damage the current health". It should be
-    `facet -= adjusted_damage`.
-  - So each hit on a shield shrinks that facet until it's repaired (shields
-    only recharge to what's left), and a facet drained to zero counts as
-    destroyed, beyond any repair (seen in play: a Tarsus's starboard shield
-    stayed empty after docking).
-  - Armour and hull work the same way.
-  - Introduced with the components rework (#1016, 2025). This, rather than
-    shield upkeep alone, is probably why shields never recovered in fights.
-  - The fix comes with a test.
 - **Energy time-step** (to report):
   - The components (reactor, shields, ECM, cloak and anything else built on
     `EnergyConsumer`) use their own static
@@ -983,11 +970,12 @@ These may come from independent work recreating the original engine.
     recharge cost under 0.1 a second, the afterburner only draws while
     burning, and the ECM only while on. So the cause is somewhere in the
     engine.
-- **Shields after hits:** undamaged shields recharge (seen raising them from
-  a third to two-thirds), but each hit still lowers the facet's maximum to
-  what's left, so a hit side has nothing to refill. The recharge time (a
-  level 3 side in about 30 seconds) and a Talon's passes against level 3
-  shields wait on #1835 (see Upstream engine work).
+- **Shields after hits** (#1835): a hit side should now recharge to full.
+  Check the recharge time (a level 3 side in about 30 seconds) and a Talon's
+  passes against level 3 shields.
+- **Shield repair** (#1812): the repair bay now lists a shield as damaged only
+  when the generator or a facet's capacity is damaged, not when it's merely
+  discharged.
 
 Not planned, as they need a saved game well into the story:
 
