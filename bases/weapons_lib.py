@@ -2520,14 +2520,6 @@ class RepairBayComputer(RepairBayComputerGeneric):
 				self.draw()
 		elif button_index == "btn_repair":
 			if self.state != "repair":
-				# if a "basic repair" is needed, just do it
-#				global basic_repair_cost
-				player = VS.getPlayer()
-				rc = player.RepairUpgrade()
-#				print "::: calling player.RepairUpgrade()"
-#				print rc
-				print ("::: calling player.RepairUpgrade()")
-				print (rc)
 				# update the repair list, if user sold any damaged items since reset()
 				self.repair = get_upgrade_repair_list(self.sell) #, basic_repair_cost)
 				self.state = "repair"
