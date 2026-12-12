@@ -970,12 +970,6 @@ These may come from independent work recreating the original engine.
     recharge cost under 0.1 a second, the afterburner only draws while
     burning, and the ECM only while on. So the cause is somewhere in the
     engine.
-- **Shields after hits** (#1835): a hit side should now recharge to full.
-  Check the recharge time (a level 3 side in about 30 seconds) and a Talon's
-  passes against level 3 shields.
-- **Shield repair** (#1812): the repair bay now lists a shield as damaged only
-  when the generator or a facet's capacity is damaged, not when it's merely
-  discharged.
 
 Not planned, as they need a saved game well into the story:
 
