@@ -369,6 +369,11 @@ Privateer's files:
     blue), missiles (yellow), targeting colours, and the damage display's
     repaired, damaged and half-damaged colours.
   - Only friends, given as numbers, were right.
+- The radar shows planets, stars and large ships as blips, as in the original
+  (`graphics.hud.radar_point_clouds` off, kept in `tools/overrides.json`).
+  - Since #1821 the engine's sphere radar, which every ship here uses, draws
+    anything wider than about a degree as a cloud of dots shaped like the
+    object.
 - The afterburner draws on energy, as in the original
   (`components.afterburner.energy_source`, kept in `tools/overrides.json`).
   The engine's default draws it from fuel: about 15 seconds of afterburner
@@ -569,9 +574,6 @@ Engine changes some fixes here wait on, offered to
 so the sub-module can stay unpatched. Items marked "submitted" have a pull
 request open, "reported" ones an issue; the rest are still to do.
 
-- **`system_damage_on_armor`** (#1816, submitted): `DamageRandomSystem` and
-  `DamageCargo` test the hull layer for both hull and armour hits, so the
-  setting has no effect.
 - **`launchJumppoint` and other planets launched from Python** (#1838,
   submitted):
   - Since 2010 the engine ignores the type string ("radius texture name
@@ -764,9 +766,6 @@ grouped by what's holding it up.
 
 See Upstream engine work above.
 
-- **Armour hits damaging systems.** `config.json` sets `system_damage_on_armor`
-  so that, as in the original, hits on the armour can damage ship systems; the
-  engine ignores it until #1816.
 - **Story-locked jumps.** The original keeps five one-way jumps closed until a
   story mission opens them (recorded in the save's `SSSS` section):
   - Rygannon → Delta, Delta → Beta, Beta → Gamma and Gamma → Delta Prime, with
@@ -960,6 +959,11 @@ These may come from independent work recreating the original engine.
 
 ### Still to play-test
 
+- **Armour hits damaging systems** (#1816): with `system_damage_on_armor` on,
+  hits that reach the armour but not the hull should now sometimes damage
+  ship systems or cargo, as in the original.
+- **Radar blips** (#1821): planets, stars and large ships close by should
+  still show as single blips, not clouds of dots.
 - **Energy:** four Tachyons empty a level 3 engine in five salvos, as in the
   original, but an empty capacitor takes about 25 seconds to refill (confirmed
   at `simulation_atom` 0.06) where the original takes about 7.

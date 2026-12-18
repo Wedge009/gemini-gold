@@ -22,7 +22,8 @@
     },
     "graphics": {
         "hud": {
-            "message_prefix": "COMMUNICATION\n"
+            "message_prefix": "COMMUNICATION\n",
+            "radar_point_clouds": false
         },
         "draw_nav_button_labels": true
     },

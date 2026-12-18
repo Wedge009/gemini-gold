@@ -169,6 +169,7 @@
             "print_fg_name": false,
             "print_request_docking": false,
             "print_ship_type": true,
+            "radar_point_clouds": false,
             "shield_vdu_fade": false,
             "simple_manifest": true,
             "switch_to_target_mode_on_key": true,
