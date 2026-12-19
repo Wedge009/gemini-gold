@@ -692,6 +692,38 @@ request open, "reported" ones an issue; the rest are still to do.
   - Gemini Gold's old engine scaled down one facet's maximum by the damage
     factor, clamped to 0.001–0.999 (Vega Strike's own `physics.min_damage` and
     `max_damage`), so nothing was ever destroyed.
+- **System damage chance reversed** (to do):
+  - Since #1016, `DestroySystem` and `DestroyPlayerSystem` add the share of
+    hull left (`hull_percent`) where the old code added the share lost
+    (`(maxhull - hull) / maxhull`), so an undamaged ship is the most likely to
+    have a system damaged.
+  - With `damage_player_chance` 4 (Gemini Gold's own value), every hit that
+    reaches the player's armour damages a system while the hull is whole. On
+    the old formula that was 40%, rising as the hull wears down.
+  - The fix is `1 - hull_percent` in both.
+  - In the same place, `DamageRandomSystem` divides `hull_damage`, now a
+    yes/no flag rather than the damage dealt, by the hull's value, so the
+    severity it passes to `Unit::DamageRandSys` ignores how hard the hull was
+    hit.
+- **Drive hits** (to discuss):
+  - `Drive::Damage` damages all 14 of the drive's values (top speed, thrust,
+    turn rates and their limits), each by its own random 0–100%; over 95%
+    destroys the value.
+  - In play, armour hits took top speed from 300 to 45 with the armour still
+    holding.
+  - Gemini Gold's old engine damaged one turn rate or thrust value per hit, to
+    between 0.18 and 1 of its value, and never top speed.
+  - As with shield damage, changing this changes how Vega Strike's ships
+    behave, so it's a question for Vega Strike.
+- **Repairing the ship's own systems from Python** (to do):
+  - #1812 removed `Unit.RepairUpgrade` (which already did nothing). The
+    engine's own base computer now repairs damaged systems through Basic
+    Repair (`Unit::DamagedComponents`, `RepairShipComponent`), but none of
+    that is exported to Python.
+  - Gemini Gold's repair bay lists only equipment in the hold, guns, missiles
+    and turrets, so damage to systems that are part of the ship itself, such
+    as the drive, isn't shown and can't be repaired.
+  - Needs Python functions to list, price and repair those systems.
 - **Energy time-step** (to report):
   - The components (reactor, shields, ECM, cloak and anything else built on
     `EnergyConsumer`) use their own static
@@ -766,6 +798,11 @@ grouped by what's holding it up.
 
 See Upstream engine work above.
 
+- **Armour hits damaging systems.** Since #1816, `system_damage_on_armor`
+  works, but the engine damages a system on every armour hit, drive hits can
+  slow the ship to a crawl, and the repair bay can't repair the drive (see
+  "System damage chance reversed", "Drive hits" and "Repairing the ship's own
+  systems from Python").
 - **Story-locked jumps.** The original keeps five one-way jumps closed until a
   story mission opens them (recorded in the save's `SSSS` section):
   - Rygannon → Delta, Delta → Beta, Beta → Gamma and Gamma → Delta Prime, with
@@ -959,11 +996,6 @@ These may come from independent work recreating the original engine.
 
 ### Still to play-test
 
-- **Armour hits damaging systems** (#1816): with `system_damage_on_armor` on,
-  hits that reach the armour but not the hull should now sometimes damage
-  ship systems or cargo, as in the original.
-- **Radar blips** (#1821): planets, stars and large ships close by should
-  still show as single blips, not clouds of dots.
 - **Energy:** four Tachyons empty a level 3 engine in five salvos, as in the
   original, but an empty capacitor takes about 25 seconds to refill (confirmed
   at `simulation_atom` 0.06) where the original takes about 7.
