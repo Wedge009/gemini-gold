@@ -692,7 +692,7 @@ request open, "reported" ones an issue; the rest are still to do.
   - Gemini Gold's old engine scaled down one facet's maximum by the damage
     factor, clamped to 0.001–0.999 (Vega Strike's own `physics.min_damage` and
     `max_damage`), so nothing was ever destroyed.
-- **System damage chance reversed** (to do):
+- **System damage chance reversed** (#1942, submitted):
   - Since #1016, `DestroySystem` and `DestroyPlayerSystem` add the share of
     hull left (`hull_percent`) where the old code added the share lost
     (`(maxhull - hull) / maxhull`), so an undamaged ship is the most likely to
@@ -715,7 +715,7 @@ request open, "reported" ones an issue; the rest are still to do.
     between 0.18 and 1 of its value, and never top speed.
   - As with shield damage, changing this changes how Vega Strike's ships
     behave, so it's a question for Vega Strike.
-- **Repairing the ship's own systems from Python** (to do):
+- **Repairing the ship's own systems from Python** (#1945, submitted):
   - #1812 removed `Unit.RepairUpgrade` (which already did nothing). The
     engine's own base computer now repairs damaged systems through Basic
     Repair (`Unit::DamagedComponents`, `RepairShipComponent`), but none of
@@ -723,7 +723,9 @@ request open, "reported" ones an issue; the rest are still to do.
   - Gemini Gold's repair bay lists only equipment in the hold, guns, missiles
     and turrets, so damage to systems that are part of the ship itself, such
     as the drive, isn't shown and can't be repaired.
-  - Needs Python functions to list, price and repair those systems.
+  - #1945 adds `Unit.GetDamagedComponents()`, `Unit.ComponentRepairQuote()`
+    and `Unit.ServiceComponent()`; once it's merged, the repair bay needs to
+    list, price and repair those systems with them.
 - **Energy time-step** (to report):
   - The components (reactor, shields, ECM, cloak and anything else built on
     `EnergyConsumer`) use their own static
