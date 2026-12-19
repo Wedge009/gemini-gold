@@ -705,16 +705,6 @@ request open, "reported" ones an issue; the rest are still to do.
     yes/no flag rather than the damage dealt, by the hull's value, so the
     severity it passes to `Unit::DamageRandSys` ignores how hard the hull was
     hit.
-- **Drive hits** (to discuss):
-  - `Drive::Damage` damages all 14 of the drive's values (top speed, thrust,
-    turn rates and their limits), each by its own random 0–100%; over 95%
-    destroys the value.
-  - In play, armour hits took top speed from 300 to 45 with the armour still
-    holding.
-  - Gemini Gold's old engine damaged one turn rate or thrust value per hit, to
-    between 0.18 and 1 of its value, and never top speed.
-  - As with shield damage, changing this changes how Vega Strike's ships
-    behave, so it's a question for Vega Strike.
 - **Repairing the ship's own systems from Python** (#1945, submitted):
   - #1812 removed `Unit.RepairUpgrade` (which already did nothing). The
     engine's own base computer now repairs damaged systems through Basic
@@ -801,10 +791,10 @@ grouped by what's holding it up.
 See Upstream engine work above.
 
 - **Armour hits damaging systems.** Since #1816, `system_damage_on_armor`
-  works, but the engine damages a system on every armour hit, drive hits can
-  slow the ship to a crawl, and the repair bay can't repair the drive (see
-  "System damage chance reversed", "Drive hits" and "Repairing the ship's own
-  systems from Python").
+  works, but the engine damages a system on every armour hit and the repair
+  bay can't repair the drive (see "System damage chance reversed" and
+  "Repairing the ship's own systems from Python" under Upstream engine work,
+  and "Drive hits" under To do).
 - **Story-locked jumps.** The original keeps five one-way jumps closed until a
   story mission opens them (recorded in the save's `SSSS` section):
   - Rygannon → Delta, Delta → Beta, Beta → Gamma and Gamma → Delta Prime, with
@@ -954,6 +944,24 @@ See Upstream engine work above.
   Lowering `game_speed` (Gemini Gold used 0.1) would also need the bolt speeds
   in `weapons.json` scaling to match, as the engine ignores `gun_speed`; to
   tune once manoeuvring feels better.
+- **Drive hits**: a hit to the drive can slow the ship to a crawl.
+  - The engine's `Drive::Damage` damages all 14 of the drive's values (top
+    speed, thrust, turn rates and their limits), each by its own random
+    0–100%; over 95% destroys the value.
+  - In play, armour hits took top speed from 300 to 45 with the armour still
+    holding.
+  - Gemini Gold's old engine damaged one turn rate or thrust value per hit, to
+    between 0.18 and 1 of its value, and never top speed.
+  - This is how Vega Strike's ships are meant to behave, so the work-around is
+    here: lower `physics.thruster_hit_chance` (the engine's 0.25 sends about a
+    quarter of system hits to the drive and afterburner), in
+    `tools/overrides.json`.
+  - Choose the value once #1942 is merged and play-tested, as it makes system
+    hits much rarer while the hull is whole. 0 would stop drive hits
+    altogether, as the old engine never slowed the ship, but would also lose
+    its turn-rate and thrust damage.
+  - A lower chance makes drive hits rarer, not milder; repairing the drive
+    still needs #1945.
 - **Speech quality** (final polish, if the project gets that far): Gemini
   Gold's speech files are noticeably lower fidelity than a fresh conversion
   from the original archives (as the credits conversations were made), so all
